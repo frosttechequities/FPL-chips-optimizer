@@ -30,13 +30,13 @@ const repository = DataRepository.getInstance();
 
 const STRATEGY_STATUSES: StrategyModelSummary['status'][] = ['active', 'staging', 'archived'];
 
-function parseStrategyStatus(input: unknown): StrategyModelSummary['status'][] | undefined {
+export function parseStrategyStatus(input: unknown): StrategyModelSummary['status'][] | undefined {
   if (typeof input !== 'string') {
     return undefined;
   }
   const candidates = input.split(',').map(value => value.trim().toLowerCase()).filter(Boolean);
   const statuses = candidates.filter((value): value is StrategyModelSummary['status'] => (STRATEGY_STATUSES as string[]).includes(value));
-  return statuses.length ? Array.from(new Set(statuses)) : undefined;
+  return statuses.length ? Array.from(new Set(statuses)) : (candidates.length > 0 ? [] : undefined);
 }
 
 
